@@ -106,14 +106,40 @@ async fn route(robot: &mut Robot) {
                 .with_linear_velocity_tolerance(300.0),
         ))
         .await;
+    // Since we have time, an extra pass
+    robot
+        .drivetrain
+        .action(drivetrain_actions::forward(
+            0.3,
+            CONFIG.with_linear_error_tolerance(100.0),
+        ))
+        .await;
+    robot
+        .drivetrain
+        .action(drivetrain_actions::forward(
+            -0.4,
+            CONFIG
+                .with_linear_error_tolerance(200.0)
+                .with_linear_velocity_tolerance(500.0),
+        ))
+        .await;
 
     // Drive to middle
+    robot.intake.stop(); // to prevent flying ring
+    let mut flag = false;
+    let intake = robot.intake.clone();
     robot
         .drivetrain
         .action(drivetrain_actions::boomerang_to_point(
             (2.0, -1.0).into(),
             CONFIG,
         ))
+        .with_callback(move |pose| {
+            if pose.y() > -1.5 * TILES_TO_MM && !flag {
+                flag = true;
+                intake.run(vexide::prelude::Direction::Forward);
+            }
+        })
         .await;
 }
 
