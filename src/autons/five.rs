@@ -117,12 +117,14 @@ async fn route(robot: &mut Robot) {
             }
         })
         .await;
+    sleep(Duration::from_millis(800)).await;
 
     // Drive to middle
     robot
         .drivetrain
-        .action(drivetrain_actions::boomerang_to_point(
-            (2.0, -0.6).into(),
+        .action(drivetrain_actions::drive_to_point(
+            (2.0, -1.0).into(),
+            true,
             CONFIG,
         ))
         .await;

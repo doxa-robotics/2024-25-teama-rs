@@ -84,7 +84,7 @@ async fn route(robot: &mut Robot) {
     robot
         .drivetrain
         .action(drivetrain_actions::forward(
-            -0.3,
+            -0.5,
             CONFIG
                 .with_linear_error_tolerance(100.0)
                 .with_linear_velocity_tolerance(300.0),
@@ -123,7 +123,7 @@ async fn route(robot: &mut Robot) {
             CONFIG,
         ))
         .with_callback(move |pose| {
-            if pose.y() > -1.5 * TILES_TO_MM && !flag {
+            if pose.y() > -2.0 * TILES_TO_MM && !flag {
                 flag = true;
                 intake.run(vexide::prelude::Direction::Forward);
             }
